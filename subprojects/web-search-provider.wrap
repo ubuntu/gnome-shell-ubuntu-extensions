@@ -1,6 +1,5 @@
 [wrap-git]
 directory = web-search-provider
 url = https://gitlab.gnome.org/Community/Ubuntu/gnome-shell-web-search-provider.git
-revision = v2
-x_revision_sha = b39947e391bc2100ff4cd2b917e58c3a17a60d3d
+revision = 399b32a612a40271a58c97206e8be5c2d9a6b60d
 depth = 1
