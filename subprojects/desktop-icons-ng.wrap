@@ -1,5 +1,5 @@
 [wrap-git]
 directory = desktop-icons-ng
 url = https://salsa.debian.org/ubuntu-dev-team/desktop-icons-ng.git
-revision = 38636eb8ccdfe200ae2b8756017ed252957509c5
+revision = 821aeb80ebb545f88a35f01679b207f49d5bbaa1
 depth = 1
