@@ -13,10 +13,10 @@ on:
 
 jobs:
   build-deb-packages:
-    name: Ubuntu Devel
+    name: Ubuntu 26.10
     runs-on: ubuntu-latest
     env:
-      UBUNTU_VERSION: devel
+      UBUNTU_VERSION: stonking
     outputs:
       pkg-src-changes: ${{ env.PKG_SOURCE_CHANGES }}
       ubuntu-image: ubuntu:${{ env.UBUNTU_VERSION }}
