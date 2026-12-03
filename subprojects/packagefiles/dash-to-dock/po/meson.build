@@ -11,9 +11,9 @@ assert(languages.length() > 0)
 i18n.gettext(gettext_domain,
     args: [
         '--keyword=__',
-        '--keyword=N__',
+        '--keyword=N__:1,2',
         '--from-code=utf-8',
-        '--add-comments=Translators:',
+        '--add-comments=TRANSLATORS:',
     ],
     install: false,
     languages: languages,
