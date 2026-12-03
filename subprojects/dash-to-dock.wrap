@@ -1,7 +1,7 @@
 [wrap-git]
 directory = dash-to-dock
 url = https://github.com/micheleg/dash-to-dock.git
-revision = ubuntu-dock-109ubuntu2
-x_revision_sha = da735cf14680bc38d643c26db5e445241d9dc3d7
+revision = ubuntu-dock-111ubuntu1
+x_revision_sha = 26ff652544e5aae9c03f54b4a20035285833a612
 depth = 1
 patch_directory = dash-to-dock
