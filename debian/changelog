@@ -1,3 +1,18 @@
+gnome-shell-ubuntu-extensions (51.26.10.7ubuntu) UNRELEASED; urgency=medium
+
+  * debian: Branch for ubuntu/stonking
+  * subprojects/dash-to-dock: Update to the stonking bug fixes.
+     - docking: Hide recreated docks immediately while still transparent
+       (LP: #2179445)
+     - docking: Only skip hiding when slider is also hidden (LP: #2179445)
+     - appIcons: Respect isolate-workspaces when cycling app windows
+       (LP: #2174042)
+     - docking: Inhibit unredirection when a covering window is under the dock
+       (LP: #2171177)
+  * ci: Build debian packages on stonking
+
+ -- Marco Trevisan (Treviño) <marco@ubuntu.com>  Thu, 03 Dec 2026 15:08:21 -0600
+
 gnome-shell-ubuntu-extensions (51.26.10.6ubuntu) stonking; urgency=medium
 
   * debian/tests: Increase tests timeout during package builds
