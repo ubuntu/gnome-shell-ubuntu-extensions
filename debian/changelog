@@ -1,3 +1,27 @@
+gnome-shell-ubuntu-extensions (51.27.04.1ubuntu) UNRELEASED; urgency=medium
+
+  * subprojects/dash-to-dock: Update to 111ubuntu1
+    - appIcons: Respect isolate-workspaces when cycling app windows
+      (LP: #2174042)
+    - docking: Hide recreated docks immediately while still transparent
+      (LP: #2179445)
+    - docking: Only skip hiding when slider is also hidden (LP: #2179445)
+    - docking: Inhibit unredirection when a covering window is under the dock
+      (LP: #2171177)
+    - appIcons, appIconIndicators, dash: Compose and announce the accessible
+      names for the icons, their progress and urgency, and the number overlay
+    - notificationsMonitor: Notify DND changes reliably
+    - docking: Update the autohide barriers after the visibility mode changes
+    - docking: Destroy the app icons decorator before the notifications monitor
+    - docking: Use the upstream icon and the proper name for the a11y dock
+    - windowPreview, dash: Support the new scroll adjustment API
+    - docking: Restore the panelBox height even if vfunc_allocate throws
+    - docking: Use the panel box to find the monitor holding the top panel
+    - translations
+  * subprojects/dash-to-dock: Match the gettext arguments to v111
+
+ -- Marco Trevisan (Treviño) <marco@ubuntu.com>  Thu, 03 Dec 2026 14:44:02 -0600
+
 gnome-shell-ubuntu-extensions (51.26.10.6ubuntu) stonking; urgency=medium
 
   * debian/tests: Increase tests timeout during package builds
