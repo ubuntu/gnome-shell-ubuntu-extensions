@@ -1,0 +1,39 @@
+From: Brian Witt <brianwitt@gmail.com>
+Date: Wed, 9 Dec 2026 03:57:09 +0000
+Subject: emulateX11WindowType: Do not steal focus or raise windows on refresh
+
+When a window is closed or the desktop window is re-created on unlock,
+the most recently used window was activated with Main.activateWindow(),
+which raises it and overrides the window manager's focus. With
+focus-follows-mouse this moves an older window above the others.
+
+Only move the focus away from the desktop, and do it without raising.
+---
+ emulateX11WindowType.js | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/emulateX11WindowType.js b/emulateX11WindowType.js
+index c97916c..36b83df 100644
+--- a/emulateX11WindowType.js
++++ b/emulateX11WindowType.js
+@@ -403,7 +403,9 @@ export class EmulateX11WindowType {
+                     for (let window of this._windowList) {
+                         window.customJS_ding.refreshState(checkWorkspace);
+                     }
+-                    if (checkWorkspace) {
++                    let focusWindow = global.display.focus_window;
++                    let desktopFocused = !focusWindow || (focusWindow.customJS_ding && focusWindow.customJS_ding._keepAtBottom);
++                    if (checkWorkspace && desktopFocused) {
+                         // activate the top-most window
+                         let activeWorkspace = global.workspace_manager.get_active_workspace();
+                         let windows = global.display.get_tab_list(Meta.TabList.NORMAL_ALL, activeWorkspace);
+@@ -414,7 +416,8 @@ export class EmulateX11WindowType {
+                             if (!window.located_on_workspace(activeWorkspace))
+                                 continue;
+                             if ((!window.customJS_ding || !window.customJS_ding._keepAtBottom) && !window.minimized) {
+-                                Main.activateWindow(window);
++                                // focus without raising, to keep the stacking order
++                                window.focus(global.get_current_time());
+                                 anyActive = true;
+                                 break;
+                             }
