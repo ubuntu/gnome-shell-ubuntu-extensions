@@ -1,9 +1,9 @@
-gnome-shell-ubuntu-extensions (51.26.10.8ubuntu) UNRELEASED; urgency=medium
+gnome-shell-ubuntu-extensions (51.26.10.8ubuntu) stonking; urgency=medium
 
   * subprojects/dash-to-dock: Update to include stonking fixes:
      - notificationsMonitor: Notify DND changes reliably (LP: #2152036)
 
- -- Marco Trevisan (Treviño) <marco@ubuntu.com>  Wed, 16 Dec 2026 16:10:55 +0100
+ -- Marco Trevisan (Treviño) <marco@ubuntu.com>  Wed, 16 Dec 2026 18:01:05 +0100
 
 gnome-shell-ubuntu-extensions (51.26.10.7ubuntu) stonking; urgency=medium
 
