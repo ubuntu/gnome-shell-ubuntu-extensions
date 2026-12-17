@@ -1,4 +1,4 @@
-gnome-shell-ubuntu-extensions (50.26.04.9ubuntu) UNRELEASED; urgency=medium
+gnome-shell-ubuntu-extensions (50.26.04.9ubuntu) resolute; urgency=medium
 
   [ Alessandro Astone ]
   * tiling-assistant: Fix window drag when a stylus device is connected
@@ -78,7 +78,7 @@ gnome-shell-ubuntu-extensions (50.26.04.9ubuntu) UNRELEASED; urgency=medium
       (LP: #2152036)
     - notificationsMonitor: Notify DND changes reliably (LP: #2152036)
 
- -- Marco Trevisan (Treviño) <marco@ubuntu.com>  Thu, 17 Dec 2026 03:20:06 +0100
+ -- Marco Trevisan (Treviño) <marco@ubuntu.com>  Thu, 17 Dec 2026 03:35:54 +0100
 
 gnome-shell-ubuntu-extensions (50.26.04.8ubuntu) resolute; urgency=medium
 
