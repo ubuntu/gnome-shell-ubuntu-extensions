@@ -1,3 +1,85 @@
+gnome-shell-ubuntu-extensions (50.26.04.9ubuntu) UNRELEASED; urgency=medium
+
+  [ Alessandro Astone ]
+  * tiling-assistant: Fix window drag when a stylus device is connected
+    (LP: #2156860)
+  * desktop-icons-ng: Do not switch workspace when a window demands attention
+    (LP: #2169475)
+
+  [ Marco Trevisan (Treviño) ]
+  * debian/tests: Increase tests timeout during package builds
+  * tiling-assistant: Backport resolute fixes from v55/v56.
+    Backport the following fixes to the resolute tiling-assistant:
+    - Disconnect the unmanaging handler and drop the tile state and signal
+      ids of closed windows, so the per-window state is not leaked
+      (LP: #2170241)
+    - Load the saved session state and cache the layouts asynchronously,
+      fixing custom layouts not loading and the session state not being
+      restored after unlocking the screen (LP: #2170243)
+    - Create the config directory asynchronously instead of doing
+      synchronous file I/O on the GNOME Shell main loop (LP: #2170250)
+    - Apply the semi-maximize state after moving the window so it lands on
+      the intended tile (LP: #2155749)
+    - Base the available space on what a window actually occupies, not just
+      its intended tile (LP: #2170261)
+    - Wait for a tiled window to settle before opening the Tiling Popup
+      (LP: #2170263)
+  * web-search-provider: Backport resolute search provider fixes.
+    Backport the following fixes to the resolute web search provider:
+    - Compare the error against the Gio.IOErrorEnum.CANCELLED value
+      instead of the enum type, so a cancelled activation is not reported
+      as an error and does not crash the extension (LP: #2155930)
+    - Re-register the provider when the app search settings change in GNOME
+      Control Center, and skip registering it when there is no search
+      controller (LP: #2170339)
+  * snapd-search-provider: Backport resolute search provider fixes.
+    Backport the following fixes to the resolute snapd search provider:
+    - Track the display destruction with connectObject() instead of a
+      single connect id, so the provider keeps a valid display when the
+      shell reloads the remote providers (LP: #2158651)
+    - Define a proper snap proto-handler fallback and drop the invalid
+      SnapFinderSearchProvider.get_id() fallback, so searching no longer
+      throws a TypeError when the snap-store desktop file is not shown
+      (LP: #2150265, LP: #2170218)
+    - Re-register the provider when the app search settings change in GNOME
+      Control Center, and skip registering it when there is no search
+      controller (LP: #2170339)
+  * desktop-icons-ng:
+    - Fix the GNOME Software button being always present (LP: #2154327).
+    - Do not steal focus or raise windows on refresh (LP: #2191422).
+  * subprojects/dash-to-dock: Update to 105ubuntu2.
+    Update the resolute branch to the latest bug-fix release, bringing the
+    following fixes:
+    - appIcons: Fix DEFAULT dot position (LP: #2155129)
+    - extension: Disable the extension on shutdown (LP: #2150670)
+    - docking: Override overview adjustment value to stay hidden during
+      startup (LP: #2153406)
+    - utils: Fix property injection when mixing accessors and values
+      (LP: #2153406)
+    - docking: Force hasOverview to false on startup when overview is
+      disabled (LP: #2153406)
+    - docking: Fix startup, placement and visibility issues
+      (LP: #2150429)
+    - appSpread: Override default key and mouse handlers (LP: #2168578)
+    - docking: Only disable unredirect when shown over a fullscreen window
+      (LP: #2168593)
+    - docking: Fix workspace isolation and mapped settings updates
+      (LP: #2004554)
+    - docking: Fix workspace size on single and multiple monitors
+      (LP: #2152773)
+    - intellihide: Use strict edges in the overlap test (LP: #2169916)
+    - docking: Activate the app of the dock under the pointer
+      (LP: #2155066)
+    - appIconIndicators: Announce unread notification count to screen
+      readers (LP: #2168574)
+    - dash: Disable item expansion so icons do not share leftover space
+      (LP: #2170248)
+    - docking: Re-create remote model on state-changed, not changed
+      (LP: #2152036)
+    - notificationsMonitor: Notify DND changes reliably (LP: #2152036)
+
+ -- Marco Trevisan (Treviño) <marco@ubuntu.com>  Thu, 17 Dec 2026 03:20:06 +0100
+
 gnome-shell-ubuntu-extensions (50.26.04.8ubuntu) resolute; urgency=medium
 
   * debian: Branch for ubuntu/resolute
